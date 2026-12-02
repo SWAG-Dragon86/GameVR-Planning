@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>庇护之地工坊 · 暗黑破坏神 IV 自动配装</title>
+  <meta name="description" content="为暗黑破坏神 IV 写目标词缀和必须威能，按孔位规则搜索配装。护符 1.5 倍，双手武器 2 倍。">
+  <meta name="theme-color" content="#100e0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/atelier.css">
+</head>
+<body>
+  <header class="site-header" data-chrome></header>
+  <main class="page">
+    <p id="season-status" class="season-status"></p>
+    <section class="hero">
+      <div>
+        <p class="kicker">DIABLO IV · GEAR LAB</p>
+        <h1>先写目标，<br>再让孔位自己对齐。</h1>
+        <p class="lede">这是暗黑破坏神 IV 的配装台，不是二代或三代。词条用国服叫法，例如巫师、精魂、意志、全抗性、核心技能伤害。选定一个 BD，会填入装备并排出巅峰盘；每个部位再按词条差给出一等效、二等效和三等效。护符按 1.5 倍，双手武器按 2 倍。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="builder.html">打开自动配装</a>
+          <a class="btn" href="codex.html">查看威能图鉴</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>和抄一套配装不同</h2>
+        <ol>
+          <li>武器握法是必选项，它决定有没有副手，以及双手倍率。</li>
+          <li>词缀目标像技能等级：写下限，搜索尽量同时满足。</li>
+          <li>已经有的暗金可以锁住。没有的可以排除。</li>
+        </ol>
+      </aside>
+    </section>
+
+    <div class="section-title">
+      <h2>怎么用</h2>
+      <p>三步，和在工坊里配一套防具是同一件事。</p>
+    </div>
+    <div class="steps">
+      <article class="card"><p class="step-no">01</p><h3>选定职业和握法</h3><p>野蛮人可以双手，也可以双持。巫师的法杖吃攻击威能的两倍，魔杖加聚能器则把最高倍率让给护符。</p></article>
+      <article class="card"><p class="step-no">02</p><h3>写下必须与想要</h3><p>必须威能会先占合法孔位。想要的会在剩下的部位里优先考虑。暗金占住一格后，那一格不能再印威能。</p></article>
+      <article class="card"><p class="step-no">03</p><h3>看等效，再对巅峰盘</h3><p>套用后，每个部位按词条差列出一等效、二等效、三等效。同一套 BD 的巅峰盘给出推荐、一等效和二等效。</p></article>
+    </div>
+
+    <div class="section-title">
+      <h2>预设可以直接打开</h2>
+      <p>威能句子和主百分比按第 16 赛季图鉴同步，不再用手写的永恒服规划值。</p>
+    </div>
+    <div class="preset-grid" id="preset-grid"></div>
+
+    <div class="split">
+      <section>
+        <div class="section-title"><h2>孔位规则</h2></div>
+        <table class="rule-table" id="rule-table"></table>
+      </section>
+      <section>
+        <div class="section-title"><h2>更新</h2></div>
+        <table class="log" id="changelog"></table>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>粉丝制作的暗黑破坏神 IV 配装工具，与暴雪娱乐无关。威能句子来自第 16 赛季图鉴。护符和双手只乘句子里的第一个百分比，秒数和层数不乘。词缀上限另有文件时间。对不上图鉴的旧威能不会自动填入。巅峰盘仍是规划路径，不是逐点模拟。</p>
+  </footer>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

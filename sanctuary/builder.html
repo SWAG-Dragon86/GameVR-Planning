@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自动配装 · 庇护之地工坊</title>
+  <meta name="description" content="按职业、握法、词缀目标和威能约束搜索暗黑破坏神 IV 配装。">
+  <meta name="theme-color" content="#100e0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/atelier.css">
+</head>
+<body>
+  <header class="site-header" data-chrome></header>
+  <main class="page builder">
+    <p id="season-status" class="season-status"></p>
+    <div class="toolbar" id="classbar"></div>
+    <div class="workspace">
+      <section class="panel" id="goals" aria-label="目标"></section>
+      <section class="panel" id="stage" aria-label="状态面板"></section>
+      <section class="panel" id="results" aria-label="搜索结果"></section>
+    </div>
+    <div class="follow-panels">
+      <section class="panel" id="equivalents" aria-label="词条等效"></section>
+      <section class="panel" id="paragon" aria-label="巅峰盘"></section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>选一个 BD 后会填入装备，并排出巅峰盘。词条等效是同一部位的替换。威能数字来自本季图鉴。巅峰盘是约 220 点的规划路径，不是逐点模拟。圣骑士、灵巫、术士的专属盘名仍按赛季客户端核对。与暴雪娱乐无关。</p>
+  </footer>
+  <dialog id="slot-dialog"></dialog>
+  <dialog id="io-dialog"></dialog>
+  <script type="module" src="js/builder.js"></script>
+</body>
+</html>

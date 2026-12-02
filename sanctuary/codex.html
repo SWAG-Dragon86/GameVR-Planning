@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>威能图鉴 · 庇护之地工坊</title>
+  <meta name="description" content="庇护之地工坊收录的暗黑破坏神 IV 威能与暗金，含孔位类别与规划词缀。">
+  <meta name="theme-color" content="#100e0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/atelier.css">
+</head>
+<body>
+  <header class="site-header" data-chrome></header>
+  <main class="page">
+    <p id="season-status" class="season-status"></p>
+    <div class="section-title">
+      <h2>威能与暗金</h2>
+      <p>能对上本季图鉴的，显示图鉴里的句子。参与求解的会标出来。英文名仍是 Codex 名。</p>
+    </div>
+    <div class="filters" id="codex-filters"></div>
+    <div class="split">
+      <section>
+        <h2 class="group-label">威能</h2>
+        <div class="stack" id="aspect-codex"></div>
+      </section>
+      <section>
+        <h2 class="group-label">暗金与神话</h2>
+        <div class="stack" id="item-codex"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>上面的威能句子来自第 16 赛季图鉴。没标「参与求解」的条目可以查阅，自动配装还不会选用。与暴雪娱乐无关。</p>
+  </footer>
+  <script type="module" src="js/codex.js"></script>
+</body>
+</html>
