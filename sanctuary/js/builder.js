@@ -29,8 +29,10 @@ import { el, fill, formatDate, icon, mountChrome } from "./dom.js";
 import { contributions, evaluate, slotEquivalents, solve } from "./solver.js";
 import { paragonFor, pathByRank } from "./paragon.js";
 import { loadBuilds, loadState, saveBuilds, saveState } from "./store.js";
+import { SEASON_OFFLINE, onSeason, prepareSeason, refreshSeason, renderSeason } from "./season.js";
 
 mountChrome("builder");
+prepareSeason();
 
 const MAINS = new Set(["str", "dex", "int", "will"]);
 const WEIGHTS = [
@@ -91,7 +93,7 @@ function normalizePiece(piece, slot, current) {
     itemId: null,
     templateId,
     aspectId: aspect.id,
-    affixes: { ...templateAffixes(slot.type, templateId, current.classId) },
+    affixes: { ...templateAffixes(slot.type, templateId, current.classId, slot.offhandKind) },
   };
 }
 
@@ -482,7 +484,9 @@ function renderStage() {
     powers.length
       ? el("ul", { class: "power-list" }, powers.map((power) => el("li", {}, [
         el("b", { class: `quality-${power.quality}`, text: power.name }),
-        power.kind === "aspect" ? el("span", { class: "mult", text: ` ×${power.multiplier} → ${power.roll}` }) : el("span", { class: "mult", text: " 暗金固有" }),
+        power.kind === "aspect" && power.roll != null
+          ? el("span", { class: "mult", text: ` 主数值 ×${power.multiplier} → ${power.roll}` })
+          : el("span", { class: "mult", text: power.kind === "aspect" ? " 本季图鉴" : " 暗金固有" }),
         el("div", {}, [el("small", { text: power.text })]),
       ])))
       : el("p", { class: "panel-note", text: "还是空的。选一个预设，或直接自动配装。" }),
@@ -737,7 +741,7 @@ function openSlot(slot) {
   refreshSummary();
   dialog.replaceChildren(
     el("h2", { text: slot.label }),
-    el("p", { class: "panel-note", text: "暗金占住这一格。传奇则是一套规划回火，再印一个符合类别的威能。" }),
+    el("p", { class: "panel-note", text: "暗金占住这一格。传奇用这个部位在图鉴里的词缀上限，再印一个符合类别的威能。上限不是背包里那一件的实数。" }),
     el("p", { class: "group-label", text: "暗金" }),
     uniques.length
       ? el("div", { class: "choice-grid" }, uniques.map((item) => el("button", {
@@ -766,7 +770,7 @@ function openSlot(slot) {
             itemId: null,
             templateId: pickedTemplate,
             aspectId: chosen.id,
-            affixes: { ...templateAffixes(slot.type, pickedTemplate, state.classId) },
+            affixes: { ...templateAffixes(slot.type, pickedTemplate, state.classId, slot.offhandKind) },
           });
           dialog.close();
         },
@@ -968,7 +972,33 @@ function renderAll() {
   renderParagon();
 }
 
+function paintSeason(extra = {}) {
+  renderSeason(document.querySelector("#season-status"), {
+    ...extra,
+    onSync: async () => {
+      paintSeason({ busy: true });
+      try {
+        await refreshSeason(true);
+      } catch {
+        paintSeason({ error: SEASON_OFFLINE });
+        return;
+      }
+      sanitize();
+      renderAll();
+      if (state.presetId) runSearch();
+      paintSeason();
+    },
+  });
+}
+
 sanitize();
 const presetId = new URLSearchParams(location.search).get("preset");
 if (presetId && getPreset(presetId)) applyPreset(presetId);
 else renderAll();
+paintSeason();
+onSeason(() => {
+  sanitize();
+  renderAll();
+  paintSeason();
+});
+refreshSeason(false).catch(() => {});

@@ -233,7 +233,7 @@ test("slot equivalents rank affix substitutes and skip the worn piece", () => {
   }
   const weapon = rows.find((row) => row.slotId === "weapon");
   assert.ok(weapon);
-  assert.match(weapon.current.name, /凶猛旋风/);
+  assert.match(weapon.current.name, /无尽怒火/);
 });
 
 test("paragon paths offer a recommended route and two equivalents", () => {

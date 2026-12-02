@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test solver.test.mjs"
+    "test": "node --test solver.test.mjs season.test.mjs",
+    "sync": "node sync-season.mjs",
+    "start": "node serve.mjs"
   }
 }

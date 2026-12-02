@@ -1,8 +1,9 @@
 /**
- * Curated Diablo IV planning data.
- * Affix numbers are ancestral planning values for comparing loadouts.
- * They are not exact in-game rolls. Aspect English names match the Codex.
- * Chinese labels are search names, not a claim of official client wording.
+ * Curated Diablo IV gear. English names are the Codex names.
+ * Chinese labels are the names used to match the season catalog.
+ * Aspect sentences, the primary percent, temper caps, and unique lines
+ * are replaced at load by js/season-apply.js. Until that runs, the numbers
+ * below are only a fallback.
  */
 
 export const AFFIXES = {
@@ -476,9 +477,9 @@ export const PRESETS = [
     classId: "barbarian",
     weaponStyle: "two-hand",
     name: "旋风斩",
-    note: "双手放凶猛旋风（旧）。护符放无尽怒火之威能。减伤交给违抗之威能和勇力之威能。",
-    requiredAspects: ["dire-whirlwind", "limitless-rage"],
-    wantedAspects: ["grasping-whirlwind", "disobedience", "unrelenting-fury"],
+    note: "凶猛旋风不在本季图鉴里，不再自动填。双手放大无尽怒火之威能。减伤用违抗之威能和勇力之威能。",
+    requiredAspects: ["limitless-rage", "disobedience"],
+    wantedAspects: ["might", "echoing-fury"],
     targets: [TARGET("crit", 25, 3), TARGET("atkSpd", 25, 2), TARGET("coreDmg", 40, 2), TARGET("life", 7000, 1), TARGET("armor", 3000, 1), TARGET("resource", 20, 2)],
   },
   {
@@ -486,9 +487,9 @@ export const PRESETS = [
     classId: "druid",
     weaponStyle: "staff",
     name: "龙卷风",
-    note: "风暴威能吃双手两倍。想要自然平衡之威能，并拉长灰熊狂怒。",
-    requiredAspects: ["tempest", "natural-balance"],
-    wantedAspects: ["rampaging-werebeast", "disobedience"],
+    note: "旧的风暴威能不在本季图鉴。龙卷风用自然平衡之威能，同伴用群奔之威能。",
+    requiredAspects: ["natural-balance", "stampede"],
+    wantedAspects: ["disobedience", "mending-stone"],
     targets: [TARGET("crit", 20, 2), TARGET("critDmg", 80, 2), TARGET("will", 800, 1), TARGET("life", 6500, 1), TARGET("resource", 20, 2), TARGET("armor", 2500, 1)],
   },
   {
@@ -496,9 +497,9 @@ export const PRESETS = [
     classId: "necromancer",
     weaponStyle: "focus",
     name: "白骨矛",
-    note: "攫取血脉（旧）和锯齿（旧）堆暴击，血肉暴露（旧）负责精魂。",
-    requiredAspects: ["grasping-veins", "serration", "exposed-flesh"],
-    wantedAspects: ["shielding-storm"],
+    note: "攫取血脉和血肉暴露不在本季图鉴。白骨用齿状骨刺之威能，精魂用涌能鲜血之威能。",
+    requiredAspects: ["serration", "potent-blood"],
+    wantedAspects: ["embalmer", "hardened-bones"],
     targets: [TARGET("crit", 30, 3), TARGET("critDmg", 120, 3), TARGET("resource", 30, 2), TARGET("cdr", 20, 1), TARGET("life", 5500, 1), TARGET("int", 700, 1)],
   },
   {
@@ -516,9 +517,9 @@ export const PRESETS = [
     classId: "rogue",
     weaponStyle: "bow",
     name: "穿透射击",
-    note: "巧射（旧）放在弓上吃两倍。腐蚀之威能提高灌注强度。",
-    requiredAspects: ["trickshot", "corruption"],
-    wantedAspects: ["arrow-storms", "umbrous"],
+    note: "巧射不在本季图鉴。弓上放箭镞风暴之威能，腐蚀之威能提高灌注强度。",
+    requiredAspects: ["arrow-storms", "corruption"],
+    wantedAspects: ["accelerating", "edgemaster"],
     targets: [TARGET("crit", 28, 3), TARGET("vuln", 40, 2), TARGET("coreDmg", 40, 2), TARGET("dex", 700, 1), TARGET("life", 5500, 1), TARGET("lucky", 20, 1)],
   },
   {
@@ -526,9 +527,9 @@ export const PRESETS = [
     classId: "sorcerer",
     weaponStyle: "wand",
     name: "球状闪电",
-    note: "单手握法没有两倍武器，引力（旧）放到护符。无限法衣可以在暗金里设为必须。",
-    requiredAspects: ["gravitational", "control"],
-    wantedAspects: ["unbroken-tether", "storm-swell", "efficiency"],
+    note: "引力和控场不在本季图鉴。单手没有两倍武器，效能之威能放到护符。无限法衣可以在暗金里设为必须。",
+    requiredAspects: ["efficiency", "accelerating"],
+    wantedAspects: ["splintering-energy", "conceited", "inner-calm"],
     targets: [TARGET("crit", 25, 2), TARGET("cdr", 25, 2), TARGET("coreDmg", 40, 2), TARGET("resource", 25, 2), TARGET("life", 5000, 1), TARGET("int", 700, 1)],
   },
   {
@@ -538,7 +539,7 @@ export const PRESETS = [
     name: "鹰羽",
     note: "灵巫专属暗金尚未入库。长柄武器放大攻击威能，速度回火拉高攻速。",
     requiredAspects: ["accelerating", "edgemaster"],
-    wantedAspects: ["rapid", "ghostwalker"],
+    wantedAspects: ["ghostwalker", "wind-striker"],
     targets: [TARGET("atkSpd", 30, 3), TARGET("crit", 22, 2), TARGET("vuln", 30, 2), TARGET("move", 25, 1), TARGET("dex", 700, 1), TARGET("life", 5500, 1)],
   },
   {
@@ -564,6 +565,7 @@ export const PRESETS = [
 ];
 
 export const CHANGELOG = [
+  { date: "2026-12-02", kind: "同步", text: "威能句子和主百分比改从第16赛季图鉴读取。词缀用图鉴给出的上限。对不上图鉴的旧威能不再自动填入。" },
   { date: "2026-12-02", kind: "用词", text: "中文改成暗黑破坏神 IV 国服叫法：巫师、精魂、意志、全抗性、核心技能伤害。暗金和仍在用的威能按当前资料改名。对不上当前图鉴的旧威能标了「旧」。" },
   { date: "2026-11-26", kind: "功能", text: "选定 BD 后自动填入装备，并给出巅峰盘的推荐、一等效、二等效。每个部位按词条差列出替换。" },
   { date: "2026-11-26", kind: "功能", text: "自动配装器第一版：八职业、握法、威能孔位、护符 1.5 倍与双手 2 倍。" },
@@ -672,14 +674,17 @@ export function legalSlotsForAspect(aspectEntry, slots, ctx) {
   return slots.filter((slot) => aspectFits(aspectEntry, slot, ctx));
 }
 
-export function templateAffixes(slotType, templateId, classId) {
-  const pack = TEMPLATES[slotType]?.[templateId];
+export function templateAffixes(slotType, templateId, classId, offhandKind) {
+  const table = slotType === "offhand" && offhandKind && TEMPLATES[`offhand-${offhandKind}`]
+    ? TEMPLATES[`offhand-${offhandKind}`]
+    : TEMPLATES[slotType];
+  const pack = table?.[templateId];
   if (!pack) return {};
   const main = getClass(classId)?.main;
   const affixes = { ...pack.affixes };
-  if (main && affixes.main) {
-    affixes[main] = (affixes[main] || 0) + affixes.main;
-  }
+  const fromStat = main && pack.mainByStat?.[main];
+  if (fromStat) affixes[main] = (affixes[main] || 0) + fromStat;
+  else if (main && affixes.main) affixes[main] = (affixes[main] || 0) + affixes.main;
   delete affixes.main;
   return affixes;
 }

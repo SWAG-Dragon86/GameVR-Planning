@@ -1,8 +1,28 @@
 import { CHANGELOG, PRESETS, RULE_ROWS, getClass } from "./data.js";
 import { el, mountChrome } from "./dom.js";
+import { SEASON_OFFLINE, onSeason, prepareSeason, refreshSeason, renderSeason } from "./season.js";
 
 mountChrome("home");
+prepareSeason();
 
+function paintSeason(extra = {}) {
+  renderSeason(document.querySelector("#season-status"), {
+    ...extra,
+    onSync: async () => {
+      paintSeason({ busy: true });
+      try {
+        await refreshSeason(true);
+      } catch {
+        paintSeason({ error: SEASON_OFFLINE });
+        return;
+      }
+      paintSeason();
+      renderHome();
+    },
+  });
+}
+
+function renderHome() {
 const grid = document.querySelector("#preset-grid");
 grid.replaceChildren(...PRESETS.filter((preset) => preset.classId).map((preset) => {
   const klass = getClass(preset.classId);
@@ -27,3 +47,12 @@ log.replaceChildren(...CHANGELOG.map((entry) => el("tr", {}, [
 ])));
 
 document.querySelector(".hero-card h2").id = "how";
+}
+
+renderHome();
+paintSeason();
+onSeason(() => {
+  renderHome();
+  paintSeason();
+});
+refreshSeason(false).catch(() => {});

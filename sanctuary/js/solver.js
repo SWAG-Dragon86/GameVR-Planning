@@ -48,7 +48,7 @@ function choiceFromLegendary(slot, templateId, aspectId, classId) {
     itemId: null,
     templateId,
     aspectId,
-    affixes: bakedAffixes(slot.type, templateId, classId),
+    affixes: bakedAffixes(slot.type, templateId, classId, slot.offhandKind),
   };
 }
 
@@ -99,7 +99,7 @@ export function evaluate(gear, ctx, slots) {
         quality: "legendary",
         text: aspect?.summary || "",
         multiplier: mult,
-        roll: aspect ? Math.round(aspect.roll * mult * 10) / 10 : null,
+        roll: aspect?.roll == null ? null : Math.round(aspect.roll * mult * 100) / 100,
         category: aspect?.category,
         kind: "aspect",
       });
@@ -163,14 +163,25 @@ function weightOf(aspect, input, targets) {
 
 const templateCache = new Map();
 
-function bakedAffixes(slotType, templateId, classId) {
-  const key = `${slotType}|${templateId}|${classId}`;
+function bakedAffixes(slotType, templateId, classId, offhandKind) {
+  const key = `${slotType}|${offhandKind || ""}|${templateId}|${classId}`;
   let value = templateCache.get(key);
   if (!value) {
-    value = templateAffixes(slotType, templateId, classId);
+    value = templateAffixes(slotType, templateId, classId, offhandKind);
     templateCache.set(key, value);
   }
   return value;
+}
+
+export function clearTemplateCache() {
+  templateCache.clear();
+}
+
+function aspectUsable(aspect, input) {
+  if (aspect.live !== false) return true;
+  const need = input.requiredAspects || [];
+  const want = input.wantedAspects || [];
+  return need.includes(aspect.id) || want.includes(aspect.id);
 }
 
 let active = null;
@@ -179,7 +190,7 @@ function beginSearch(ctx, slots, input, targets) {
   const aspectsBySlot = new Map();
   const uniquesBySlot = new Map();
   for (const slot of slots) {
-    const legal = ASPECTS.filter((aspect) => aspectFits(aspect, slot, ctx));
+    const legal = ASPECTS.filter((aspect) => aspectUsable(aspect, input) && aspectFits(aspect, slot, ctx));
     legal.sort((a, b) => weightOf(b, input, targets) - weightOf(a, input, targets) || a.id.localeCompare(b.id));
     aspectsBySlot.set(slot.id, legal);
     uniquesBySlot.set(slot.id, ITEMS.filter((item) => itemFits(item, slot, ctx)));
@@ -638,6 +649,8 @@ export function solve(input) {
     : "未指定必须威能，已按词缀目标在暗金和威能之间搜索。";
   if (!targets.length) message = "未设词缀目标，已按想要的威能和均衡权重搜索。";
   if (notedTruncation) message += " 必须威能的组合很多，已保留倍率更高的一部分。";
+  const staleRequired = (input.requiredAspects || []).filter((id) => getAspect(id)?.live === false);
+  if (staleRequired.length) message += " 有必须威能不在本季图鉴里，仍按你的指定留着。";
 
   return { ok: true, message, builds, ctx, slots: allSlots };
 }
