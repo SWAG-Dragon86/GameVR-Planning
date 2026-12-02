@@ -70,7 +70,7 @@ test("a one-hand sorcerer puts the best offensive aspect on the amulet", () => {
   });
   assert.equal(result.ok, true, result.message);
   assert.equal(aspectSlot(result.builds[0], "gravitational"), "amulet");
-  assert.equal(result.builds[0].powers.find((p) => p.name === "引力").multiplier, 1.5);
+  assert.equal(result.builds[0].powers.find((p) => p.name.startsWith("引力")).multiplier, 1.5);
 });
 
 test("defensive aspects skip the weapon and prefer the amulet", () => {

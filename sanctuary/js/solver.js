@@ -500,9 +500,9 @@ function describeMiss(aspect) {
 
 function categoriesForName(category) {
   const names = {
-    offensive: "进攻孔",
+    offensive: "攻击孔",
     defensive: "防御孔",
-    utility: "功能孔",
+    utility: "通用孔",
     resource: "资源孔",
     mobility: "机动孔",
   };
@@ -657,7 +657,7 @@ function describeChoice(choice, slot) {
     return { name: item?.name || choice.itemId, detail: "暗金，不能再印威能" };
   }
   const aspect = getAspect(choice.aspectId);
-  const templateName = TEMPLATES[slot.type]?.[choice.templateId]?.name || "基底";
+  const templateName = TEMPLATES[slot.type]?.[choice.templateId]?.name || "回火";
   return {
     name: aspect ? `${aspect.name} · ${templateName}` : templateName,
     detail: aspect?.summary || "",
@@ -727,11 +727,11 @@ export function contributions(gear, slots, affixId) {
     const choice = gear[slot.id];
     const value = choice?.affixes?.[affixId] || 0;
     if (!value) continue;
-    let name = "传奇基底";
+    let name = "传奇回火";
     if (choice.kind === "unique") name = getItem(choice.itemId)?.name || name;
     else {
       const aspect = getAspect(choice.aspectId);
-      name = aspect ? `${aspect.name} · 基底` : name;
+      name = aspect ? `${aspect.name} · 回火` : name;
     }
     rows.push({ slotId: slot.id, slotLabel: slot.label, name, value });
   }

@@ -54,7 +54,7 @@ function blankState() {
     aspectCategory: "all",
     presetId: null,
     paragonRank: "推荐",
-    note: "写下词缀下限，把关键威能标成必须。双手武器的进攻威能按两倍计算。",
+    note: "这是暗黑破坏神 IV。写下词条下限，把关键威能标成必须。双手武器的攻击威能按两倍计算。",
   };
 }
 
@@ -319,7 +319,7 @@ function renderGoals() {
     el("div", { class: "unique-list", id: "unique-list" }, itemsForClass(state.classId).map(uniqueRow)),
     el("details", {}, [
       el("summary", { text: "搜索在做什么" }),
-      el("p", { class: "panel-note", text: "必须威能会先分配到合法孔位，双手武器 ×2，护符 ×1.5，其余孔位 ×1。暗金占格后不能再印威能。剩下的部位用束搜索，在暗金和四套词缀基底之间取舍，最后再逐格试换。同一件暗金、同一个威能只会出现一次。" }),
+      el("p", { class: "panel-note", text: "必须威能会先分配到合法孔位，双手武器 ×2，护符 ×1.5，其余孔位 ×1。暗金占格后不能再印威能。剩下的部位用束搜索，在暗金和四套回火之间取舍，最后再逐格试换。同一件暗金、同一个威能只会出现一次。" }),
     ]),
   );
   filterAspects();
@@ -510,7 +510,7 @@ function slotButton(slot, current) {
   if (piece?.kind === "legendary") {
     const templateName = TEMPLATES[slot.type]?.[piece.templateId]?.name || "";
     const mult = slot.type === "amulet" ? " ×1.5" : slot.type === "weapon" && current.weaponKind === "2h" ? " ×2" : "";
-    sub = `${templateName}基底${mult}`;
+    sub = `${templateName}回火${mult}`;
   }
   return el("button", {
     type: "button",
@@ -737,7 +737,7 @@ function openSlot(slot) {
   refreshSummary();
   dialog.replaceChildren(
     el("h2", { text: slot.label }),
-    el("p", { class: "panel-note", text: "暗金占住这一格。传奇则是一套词缀基底，再印一个符合类别的威能。" }),
+    el("p", { class: "panel-note", text: "暗金占住这一格。传奇则是一套规划回火，再印一个符合类别的威能。" }),
     el("p", { class: "group-label", text: "暗金" }),
     uniques.length
       ? el("div", { class: "choice-grid" }, uniques.map((item) => el("button", {
@@ -748,8 +748,8 @@ function openSlot(slot) {
           dialog.close();
         },
       }, [el("b", { class: `quality-${item.quality}`, text: item.name }), el("small", { text: item.power })])))
-      : el("p", { class: "panel-note", text: "这个握法下没有可装的暗金，用传奇基底即可。" }),
-    el("p", { class: "group-label", text: "传奇基底" }),
+      : el("p", { class: "panel-note", text: "这个握法下没有可装的暗金，用传奇回火即可。" }),
+    el("p", { class: "group-label", text: "传奇回火" }),
     el("div", { class: "stack" }, [templateSelect, aspectSelect, summary]),
     el("div", { class: "inline" }, [
       el("button", {
@@ -889,7 +889,7 @@ function renderEquivalents() {
   const rows = slotEquivalents(state.gear, solverInput(), 3);
   fill(host, [
     el("h2", { text: "词条等效" }),
-    el("p", { class: "panel-note", text: "同一部位换一件之后，相对当前装备的词条差。正数是换上去会多出来的，负数是会少的。必须威能通常会留在一等效里，只换基底词缀。" }),
+    el("p", { class: "panel-note", text: "同一部位换一件之后，相对当前装备的词条差。正数是换上去会多出来的，负数是会少的。必须威能通常会留在一等效里，只换回火。" }),
     ...rows.map((row) => el("section", { class: "eq-slot" }, [
       el("h3", { text: row.slotLabel }),
       el("div", { class: "eq-grid" }, [
