@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>庇护之地工坊 · 暗黑破坏神 IV 自动配装</title>
+  <meta name="description" content="为暗黑破坏神 IV 写目标词缀和必须威能，按孔位规则搜索配装。护符 1.5 倍，双手武器 2 倍。">
+  <meta name="theme-color" content="#100e0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/atelier.css">
+</head>
+<body>
+  <header class="site-header" data-chrome></header>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="kicker">DIABLO IV · GEAR LAB</p>
+        <h1>先写目标，<br>再让孔位自己对齐。</h1>
+        <p class="lede">庇护之地工坊是暗黑破坏神 IV 的自动配装台。选定一个 BD，会填入最合适的装备，并排出一套巅峰盘。每个部位再按词条差给出一等效、二等效和三等效。搜索遵守孔位类别，护符按 1.5 倍、双手武器按 2 倍。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="builder.html">打开自动配装</a>
+          <a class="btn" href="codex.html">查看威能图鉴</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>和抄一套配装不同</h2>
+        <ol>
+          <li>武器握法是必选项，它决定有没有副手，以及双手倍率。</li>
+          <li>词缀目标像技能等级：写下限，搜索尽量同时满足。</li>
+          <li>已经有的暗金可以锁住。没有的可以排除。</li>
+        </ol>
+      </aside>
+    </section>
+
+    <div class="section-title">
+      <h2>怎么用</h2>
+      <p>三步，和在工坊里配一套防具是同一件事。</p>
+    </div>
+    <div class="steps">
+      <article class="card"><p class="step-no">01</p><h3>选定职业和握法</h3><p>野蛮人可以双手，也可以双持。法师的法杖吃进攻威能的两倍，魔杖加聚能器则把最高倍率让给护符。</p></article>
+      <article class="card"><p class="step-no">02</p><h3>写下必须与想要</h3><p>必须威能会先占合法孔位。想要的会在剩下的部位里优先考虑。暗金占住一格后，那一格不能再印威能。</p></article>
+      <article class="card"><p class="step-no">03</p><h3>看等效，再对巅峰盘</h3><p>套用后，每个部位按词条差列出一等效、二等效、三等效。同一套 BD 的巅峰盘给出推荐、一等效和二等效。</p></article>
+    </div>
+
+    <div class="section-title">
+      <h2>预设可以直接打开</h2>
+      <p>数字是规划值，用来比较，不是游戏内的精确掷点。</p>
+    </div>
+    <div class="preset-grid" id="preset-grid"></div>
+
+    <div class="split">
+      <section>
+        <div class="section-title"><h2>孔位规则</h2></div>
+        <table class="rule-table" id="rule-table"></table>
+      </section>
+      <section>
+        <div class="section-title"><h2>更新</h2></div>
+        <table class="log" id="changelog"></table>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>粉丝制作的配装规划工具，与暴雪娱乐无关。词缀为祖先品质规划值，用来比较方案，不是游戏内的精确掷点。圣骑士、灵巫、术士的专属暗金仍在按公开资料核对，这三职目前用通用威能求解。赛季 16「泰瑞尔的博弈」于 2026 年 12 月 1 日开启。</p>
+  </footer>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
